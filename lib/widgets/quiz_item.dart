@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:quizbit/features/home/quizDetail/quizdetail_screen.dart';
+import 'package:quizbit/features/quizDetail/quizdetail_screen.dart';
 
 class QuizItem extends StatelessWidget {
 
