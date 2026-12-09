@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quizbit/features/quiz/quiz_screen.dart';
 import 'package:quizbit/widgets/chip.dart';
 import 'package:quizbit/widgets/quiz_item.dart';
 import 'package:quizbit/widgets/rating_item.dart';
@@ -19,7 +20,7 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
           height: 65,
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: () {},
+            onPressed: () {Navigator.push(context, MaterialPageRoute(builder: (context) => QuizScreen()));},
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.lightBlueAccent,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
