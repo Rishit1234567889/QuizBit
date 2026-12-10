@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:quizbit/widgets/option_tile.dart';
+import 'package:quizbit/widgets/quiz_drawer.dart';
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key});
@@ -12,6 +13,7 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer:QuizDrawer(),
       bottomNavigationBar: Container(
         child: SizedBox(
           height: 85,
@@ -45,7 +47,7 @@ class _QuizScreenState extends State<QuizScreen> {
           "Rs 25,000",
           style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
-        leading: IconButton(icon: Icon(Icons.menu), onPressed: () {}),
+        // leading: IconButton(icon: Icon(Icons.menu), onPressed: () {}),
       ),
       body: SafeArea(
         child: Column(
