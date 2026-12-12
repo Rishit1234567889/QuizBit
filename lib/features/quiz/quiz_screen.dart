@@ -151,10 +151,10 @@ class _QuizScreenState extends State<QuizScreen> {
               ),
               SizedBox(height: 20,),
             
-              optionTile(optionText:"Kolkata",background:Color.fromARGB(255, 130, 171, 243),borderColor:Colors.cyan,),
-              optionTile(optionText:"Mumbai",background:Color.fromARGB(255, 130, 171, 243),borderColor:Colors.cyan,),
-              optionTile(optionText:"New Delhi",background:Color.fromARGB(255, 6, 139, 112),borderColor:Colors.cyan,showLock:true),
-              optionTile(optionText:"Chennai",background:Color.fromARGB(255, 130, 171, 243),borderColor:Colors.cyan,),
+              optionTile(context:context,optionText: "Kolkata",background:Color.fromARGB(255, 130, 171, 243),borderColor:Colors.cyan,),
+              optionTile(context:context,optionText: "Mumbai",background:Color.fromARGB(255, 130, 171, 243),borderColor:Colors.cyan,),
+              optionTile(context:context,optionText: "New Delhi",background:Color.fromARGB(255, 6, 139, 112),borderColor:Colors.cyan,showLock:true),
+              optionTile(context:context,optionText: "Chennai",background:Color.fromARGB(255, 130, 171, 243),borderColor:Colors.cyan,),
             ],
           )
           ],
