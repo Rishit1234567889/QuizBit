@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:quizbit/features/quiz/question_model.dart';
+import 'package:quizbit/models/quiz_model.dart';
 import 'package:quizbit/features/quiz/quiz_screen.dart';
 import 'package:quizbit/widgets/chip.dart';
 import 'package:quizbit/widgets/quiz_item.dart';
 import 'package:quizbit/widgets/rating_item.dart';
 
 class QuizDetailScreen extends StatefulWidget {
-  const QuizDetailScreen({super.key});
+  QuizModel quizModel;
+  QuizDetailScreen({super.key,required this.quizModel});
 
   @override
   State<QuizDetailScreen> createState() => _QuizDetailScreenState();
@@ -14,13 +17,16 @@ class QuizDetailScreen extends StatefulWidget {
 class _QuizDetailScreenState extends State<QuizDetailScreen> {
   @override
   Widget build(BuildContext context) {
+    final quizModel=widget.quizModel;
     return Scaffold(
       bottomNavigationBar: Container(
         child: SizedBox(
           height: 65,
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: () {Navigator.push(context, MaterialPageRoute(builder: (context) => QuizScreen()));},
+            onPressed: () {Navigator.push(context, MaterialPageRoute(builder: (context) => QuizScreen(
+              questionModel: QuestionModel(question: "What is the capital of india", option1: "New Delhi", option2: "Surat", option3: "Kolkata", option4: "Bangalore", correctOpt: "New Delhi", questionImageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ5Ys2IZn1CPtSfWK9ObAgWYIKCCMiYu4h0i3Jt8N-qA&s=10", queMoney: 20000),
+            )));},
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.lightBlueAccent,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
@@ -46,7 +52,8 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
                   color: Colors.white.withOpacity(0.9),
                 ),
                 child: Text(
-                  "MEDIUM",
+                  quizModel.level ==3?
+                  "hard":quizModel.level==2? "Medium":quizModel.level==1?"Easy":"Easy",
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                 ),
               ),
@@ -63,7 +70,7 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Text(
-                    "Maharo Rajathan",
+                    quizModel.title,
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 18,
@@ -75,7 +82,7 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
                       Icon(Icons.people, size: 15, color: Colors.white),
                       SizedBox(width: 5),
                       Text(
-                        "4567 People Played This",
+                        "${quizModel.playCount} People Played This",
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 13,
@@ -94,7 +101,7 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
                       image: DecorationImage(
                         fit: BoxFit.cover,
                         image: NetworkImage(
-                          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZoTmVerSJJXXZ_4Jac2OM-2br4CG7APkLMZk2IWeirw&s=10",
+                         quizModel.coverImageUrl,
                         ),
                       ),
                     ),
@@ -145,7 +152,7 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
                           ),
                           SizedBox(height: 2),
                           Text(
-                            "Rs. 5000",
+                            "Rs. ${quizModel.entryFee}",
                             style: TextStyle(
                               fontSize: 30,
                               fontWeight: FontWeight.bold,
@@ -157,23 +164,17 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
                   ),
                   SizedBox(height: 15),
                   Text(
-                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incidid sad fsad asd fasd fasd fasd fasd fasf asdf as a cing elit. Sed do eiusmod tempor incidid sad fsad asd fasd fasd fasd fasd fasf asdf as asunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+                    quizModel.description,
                     style: TextStyle(fontSize: 18),
                   ),
 
                   SizedBox(height: 15),
 
                   Wrap(
-                    children: [
-                      CustomChip(chipName: "Geography"),
-
-                      CustomChip(chipName: "Rajasthan"),
-
-                      CustomChip(chipName: "Culture"),
-                      CustomChip(chipName: "Places"),
-
-                      CustomChip(chipName: "Langugage"),
-                    ],
+                    children: quizModel.categories.map((i){
+                      return CustomChip(chipName: i);
+                    }).toList(),
+                    
                   ),
 
                   SizedBox(height: 10),
@@ -206,13 +207,17 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
                             scrollDirection: Axis.horizontal,
                             itemBuilder: (context, index) {
                               return QuizItem(
-                                title: "The Scene",
-                                coverimgUrl:
-                                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsK57aSsCLWqyrfikSSd_0uzCWXo_zVxexnIqae9zqYg&s=10",
-                                entryFees: 3500,
-                                level: 1,
-                                playCount: 3465,
-                                prizeMoney: 450000,
+                                 quizModel: QuizModel(
+                            title: "Maharo Rajathan",
+                            coverImageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5tOBvClqGU5NihEbq7NhNLekh4Fyj47Pxxnk7pECbOcj1sDzSWnLtNPMX&s=10",
+                          verticalThmbUrl:
+                              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS49qu5W9vTgkVRdnk8v2lIotLmaH3FBwxjm6UuSQrWrJt68iwlSnkkfrAP&s=10",
+                         entryFee: 6999,
+                          level: 2,
+                          playCount: 1234,
+                          prizeMoney: 12000,
+                           description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incidid sad fsad asd fasd fasd fasd fasd fasf asdf as a cing elit. Sed do eiusmod tempor incidid sad fsad asd fasd fasd fasd fasd fasf asdf as asunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+                            categories: ["Geography","Rajasthan","Culture","Places","Langugage"])
                               );
                             },
                           ),

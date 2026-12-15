@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:quizbit/features/quizDetail/quizdetail_screen.dart';
+import 'package:quizbit/models/quiz_model.dart';
 import 'package:quizbit/widgets/custom_slideshow.dart';
 import 'package:quizbit/widgets/quiz_item.dart';
 
@@ -10,6 +12,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  QuizModel latestAuizModel = QuizModel(title: "India's Heaven Kashmir", coverImageUrl: "https://s7ap1.scene7.com/is/image/incredibleindia/2-gulmarg-kashmir-j_k-city-hero?qlt=82&ts=1742154685264", verticalThmbUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdO8_2XeGPDCEmmFyWNI7SR96djkAw71phy9aghKAeVy0Fn8VtJbhTIhVx&s=10", entryFee: 2500, level: 3, playCount: 208, prizeMoney: 34809, description: "sdfas jfas  saj as fjasl jas jas jas jas l jas jals jafj ", categories: ["categories1","categories2","categories3","categories4",]);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -108,13 +111,18 @@ class _HomeScreenState extends State<HomeScreen> {
                       scrollDirection: Axis.horizontal,
                       itemBuilder: (context, index) {
                         return QuizItem(
-                          title: "Maharo Rajathan",
-                          coverimgUrl:
-                              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ5Ys2IZn1CPtSfWK9ObAgWYIKCCMiYu4h0i3Jt8N-qA&s=10",
-                          entryFees: 4000,
+                          quizModel: QuizModel(
+                            title: "Maharo Rajathan",
+                            coverImageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5tOBvClqGU5NihEbq7NhNLekh4Fyj47Pxxnk7pECbOcj1sDzSWnLtNPMX&s=10",
+                          verticalThmbUrl:
+                              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS49qu5W9vTgkVRdnk8v2lIotLmaH3FBwxjm6UuSQrWrJt68iwlSnkkfrAP&s=10",
+                          entryFee: 6999,
                           level: 2,
-                          playCount: 4000,
+                          playCount: 1234,
                           prizeMoney: 12000,
+                           description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incidid sad fsad asd fasd fasd fasd fasd fasf asdf as a cing elit. Sed do eiusmod tempor incidid sad fsad asd fasd fasd fasd fasd fasf asdf as asunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+                            categories: ["Geography","Rajasthan","Culture","Places","Langugage"])
+                          
                         );
                       },
                     ),
@@ -125,83 +133,88 @@ class _HomeScreenState extends State<HomeScreen> {
 
             SizedBox(height: 30),
 
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "Latest Quiz ⚡",
-                        style: TextStyle(
-                          fontSize: 23,
-                          fontWeight: FontWeight.w700,
+            GestureDetector(
+              onTap: (){
+                Navigator.push(context, MaterialPageRoute(builder: (context)=>QuizDetailScreen(quizModel: latestAuizModel)));
+              },
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          "Latest Quiz ⚡",
+                          style: TextStyle(
+                            fontSize: 23,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
-                      ),
-                      TextButton(onPressed: () {}, child: Text("More")),
-                    ],
-                  ),
-
-                  SizedBox(height: 10),
-
-                  Card(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadiusGeometry.circular(12),
+                        TextButton(onPressed: () {}, child: Text("More")),
+                      ],
                     ),
-                    elevation: 8,
-                    child: Container(
-                      height: 140,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        image: DecorationImage(
-                          fit: BoxFit.cover,
-                          image: NetworkImage(
-                            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3fRdoJJaUmtMA-hNWEzIPNwCOSx65ek1eLygoCTzYlg&s=10",
+              
+                    SizedBox(height: 10),
+              
+                    Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadiusGeometry.circular(12),
+                      ),
+                      elevation: 8,
+                      child: Container(
+                        height: 140,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          image: DecorationImage(
+                            fit: BoxFit.cover,
+                            image: NetworkImage(
+                             latestAuizModel.coverImageUrl,
+                            ),
                           ),
                         ),
-                      ),
-                      child: Stack(
-                        children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              color: Colors.black38,
-                              borderRadius: BorderRadius.circular(12),
+                        child: Stack(
+                          children: [
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Colors.black38,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              width: double.infinity,
+                              height: double.infinity,
                             ),
-                            width: double.infinity,
-                            height: double.infinity,
-                          ),
-
-                          Positioned(
-                            top: 40,
-                            bottom: 30,
-                            left: 10,
-                            right: 10,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "New Desktop\nWallpapers",
-                                  style: TextStyle(
-                                    fontSize: 24,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
+              
+                            Positioned(
+                              top: 40,
+                              bottom: 30,
+                              left: 10,
+                              right: 10,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    latestAuizModel.title,
+                                    style: TextStyle(
+                                      fontSize: 24,
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
-                                ),
-                                SizedBox(width: 10),
-                                ElevatedButton(
-                                  onPressed: () {},
-                                  child: Text("Play"),
-                                ),
-                              ],
+                                  SizedBox(width: 10),
+                                  ElevatedButton(
+                                    onPressed: () {},
+                                    child: Text("Play"),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
 
@@ -236,13 +249,17 @@ class _HomeScreenState extends State<HomeScreen> {
                       scrollDirection: Axis.horizontal,
                       itemBuilder: (context, index) {
                         return QuizItem(
-                          title: "The Scene",
-                          coverimgUrl:
-                              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsK57aSsCLWqyrfikSSd_0uzCWXo_zVxexnIqae9zqYg&s=10",
-                          entryFees: 3500,
-                          level: 1,
-                          playCount: 3465,
-                          prizeMoney: 450000,
+                          quizModel: QuizModel(
+                            title: "Maharo Rajathan",
+                            coverImageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5tOBvClqGU5NihEbq7NhNLekh4Fyj47Pxxnk7pECbOcj1sDzSWnLtNPMX&s=10",
+                          verticalThmbUrl:
+                              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS49qu5W9vTgkVRdnk8v2lIotLmaH3FBwxjm6UuSQrWrJt68iwlSnkkfrAP&s=10",
+                         entryFee: 6999,
+                          level: 2,
+                          playCount: 1234,
+                          prizeMoney: 12000,
+                           description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incidid sad fsad asd fasd fasd fasd fasd fasf asdf as a cing elit. Sed do eiusmod tempor incidid sad fsad asd fasd fasd fasd fasd fasf asdf as asunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+                            categories: ["Geography","Rajasthan","Culture","Places","Langugage"])
                         );
                       },
                     ),

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:quizbit/features/leaderboard/leaderboard_screen.dart';
+import 'package:quizbit/features/quiz/question_model.dart';
 import 'package:quizbit/widgets/option_tile.dart';
 import 'package:quizbit/widgets/quiz_drawer.dart';
 
 class QuizScreen extends StatefulWidget {
-  const QuizScreen({super.key});
+  QuestionModel questionModel;
+  QuizScreen({super.key,required this.questionModel});
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -13,6 +15,7 @@ class QuizScreen extends StatefulWidget {
 class _QuizScreenState extends State<QuizScreen> {
   @override
   Widget build(BuildContext context) {
+    final queModel=widget.questionModel;
     return Scaffold(
       drawer:QuizDrawer(),
       bottomNavigationBar: Container(
@@ -45,7 +48,7 @@ class _QuizScreenState extends State<QuizScreen> {
       appBar: AppBar(
         centerTitle: true,
         title: Text(
-          "Rs 25,000",
+          "Rs ${queModel.queMoney}",
           style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         // leading: IconButton(icon: Icon(Icons.menu), onPressed: () {}),
@@ -72,7 +75,7 @@ class _QuizScreenState extends State<QuizScreen> {
                         ),
                         child: Image.network(
                           fit: BoxFit.cover,
-                          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ5Ys2IZn1CPtSfWK9ObAgWYIKCCMiYu4h0i3Jt8N-qA&s=10",
+                          queModel.questionImageUrl,
                         ),
                       ),
                     ),
@@ -144,7 +147,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   border:Border.all(color:Colors.blueAccent.shade200)
                 ),
 
-                child:Text("What is the capital of India?",
+                child:Text(queModel.question,
                 textAlign:TextAlign.center,
                 style:TextStyle(fontSize:20,fontWeight:FontWeight.w600)
                 
@@ -152,10 +155,10 @@ class _QuizScreenState extends State<QuizScreen> {
               ),
               SizedBox(height: 20,),
             
-              optionTile(context:context,optionText: "Kolkata",background:Color.fromARGB(255, 130, 171, 243),borderColor:Colors.cyan,),
-              optionTile(context:context,optionText: "Mumbai",background:Color.fromARGB(255, 130, 171, 243),borderColor:Colors.cyan,),
-              optionTile(context:context,optionText: "New Delhi",background:Color.fromARGB(255, 6, 139, 112),borderColor:Colors.cyan,showLock:true),
-              optionTile(context:context,optionText: "Chennai",background:Color.fromARGB(255, 130, 171, 243),borderColor:Colors.cyan,),
+              optionTile(context:context,optionText: queModel.option1,background:Color.fromARGB(255, 130, 171, 243),borderColor:Colors.cyan,),
+              optionTile(context:context,optionText: queModel.option2,background:Color.fromARGB(255, 130, 171, 243),borderColor:Colors.cyan,),
+              optionTile(context:context,optionText: queModel.option3,background:Color.fromARGB(255, 6, 139, 112),borderColor:Colors.cyan,showLock:true),
+              optionTile(context:context,optionText: queModel.option4,background:Color.fromARGB(255, 130, 171, 243),borderColor:Colors.cyan,),
             ],
           )
           ],

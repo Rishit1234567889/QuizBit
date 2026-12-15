@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:quizbit/models/quiz_model.dart';
 import 'package:quizbit/features/quizDetail/quizdetail_screen.dart';
 
 class QuizItem extends StatelessWidget {
 
-  String title,coverimgUrl;
-  int entryFees;
-  int prizeMoney, playCount, level;
-  
-  QuizItem({super.key,required this.title,required this.playCount,required this.entryFees, required this.level,required this.prizeMoney, required this.coverimgUrl});
+  QuizModel quizModel;
+  QuizItem({super.key,required this.quizModel});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +13,21 @@ class QuizItem extends StatelessWidget {
     
     GestureDetector(
       onTap: (){
-        Navigator.push(context, MaterialPageRoute(builder: (context)=>QuizDetailScreen()));
+        Navigator.push(context, MaterialPageRoute(builder: (context)=>QuizDetailScreen(
+          quizModel: QuizModel(
+                            title: "Maharo Rajathan",
+                            coverImageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5tOBvClqGU5NihEbq7NhNLekh4Fyj47Pxxnk7pECbOcj1sDzSWnLtNPMX&s=10",
+                          verticalThmbUrl:
+                              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS49qu5W9vTgkVRdnk8v2lIotLmaH3FBwxjm6UuSQrWrJt68iwlSnkkfrAP&s=10",
+                         entryFee: 6999,
+                          level: 2,
+                          playCount: 1234,
+                          prizeMoney: 12000,
+                           description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incidid sad fsad asd fasd fasd fasd fasd fasf asdf as a cing elit. Sed do eiusmod tempor incidid sad fsad asd fasd fasd fasd fasd fasf asdf as asunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+                            categories: ["Geography","Rajasthan","Culture","Places","Langugage"])
+                          
+                        ),
+        ));
       },
       child: Container(
                         width: 160,
@@ -25,7 +37,7 @@ class QuizItem extends StatelessWidget {
                           image: DecorationImage(
                             fit: BoxFit.cover,
                             image: NetworkImage(
-                              coverimgUrl,
+                              quizModel.coverImageUrl,
                               // ,
                             ),
                           ),
@@ -52,7 +64,7 @@ class QuizItem extends StatelessWidget {
                                     ),
                                   ),
                                   Text(
-                                    "Rs.$entryFees",
+                                    "Rs.${quizModel.entryFee}",
                                     style: TextStyle(
                                       fontSize: 14,
                                       color: Colors.white,
@@ -75,7 +87,7 @@ class QuizItem extends StatelessWidget {
                                   color: Colors.white.withOpacity(0.9),
                                 ),
                                 child: Text(
-                                  level == 3 ?"HARD" :level ==2?"MID":level ==1?"EASY":"EASY",
+                                  quizModel.level == 3 ?"HARD" :quizModel.level ==2?"MID":quizModel.level ==1?"EASY":"EASY",
                                   style: TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
@@ -88,7 +100,7 @@ class QuizItem extends StatelessWidget {
                               bottom: 32,
                               left: 12,
                               child: Text(
-                                title,
+                                quizModel.title,
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 16,
@@ -113,7 +125,7 @@ class QuizItem extends StatelessWidget {
                                         color: Colors.white,
                                       ),
                                       Text(
-                                        "Rs.$prizeMoney",
+                                        "Rs.${quizModel.prizeMoney}",
                                         style: TextStyle(
                                           fontSize: 13,
                                           color: Colors.white,
@@ -130,7 +142,7 @@ class QuizItem extends StatelessWidget {
                                         color: Colors.white,
                                       ),
                                       Text(
-                                        "$playCount",
+                                        "${quizModel.playCount}",
                                         style: TextStyle(
                                           fontSize: 13,
                                           color: Colors.white,

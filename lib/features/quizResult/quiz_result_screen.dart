@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quizbit/features/quiz/question_model.dart';
 import 'package:quizbit/features/quiz/quiz_screen.dart';
 
 class QuizResultScreen extends StatelessWidget {
@@ -13,7 +14,9 @@ class QuizResultScreen extends StatelessWidget {
           height: 85,
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: () {Navigator.push(context, MaterialPageRoute(builder: (context) => QuizScreen()));},
+            onPressed: () {Navigator.push(context, MaterialPageRoute(builder: (context) => QuizScreen(
+              questionModel: QuestionModel(question: "How many union terroties are there", option1: "9", option2: "10", option3: "7", option4: "6", correctOpt: "7", questionImageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ5Ys2IZn1CPtSfWK9ObAgWYIKCCMiYu4h0i3Jt8N-qA&s=10", queMoney: 20000),
+            )));},
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color.fromARGB(255, 25, 78, 103),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
