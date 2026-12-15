@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quizbit/features/leaderboard/leaderboard_screen.dart';
 import 'package:quizbit/widgets/option_tile.dart';
 import 'package:quizbit/widgets/quiz_drawer.dart';
 
@@ -19,7 +20,7 @@ class _QuizScreenState extends State<QuizScreen> {
           height: 85,
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: () {Navigator.push(context, MaterialPageRoute(builder: (context) => QuizScreen()));},
+            onPressed: () {Navigator.push(context, MaterialPageRoute(builder: (context) => LeaderboardScreen()));},
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color.fromARGB(255, 25, 78, 103),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
