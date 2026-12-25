@@ -17,27 +17,27 @@ class QuizDetailScreen extends StatefulWidget {
 
 class _QuizDetailScreenState extends State<QuizDetailScreen> {
 
-  final AuthController _authController=AuthController();
-  bool isLoading =false;
-  String? err;
+  // final AuthController _authController=AuthController();
+  // bool isLoading =false;
+  // String? err;
 
-  Future<void> _signUp()async{
-    setState(() {
-      isLoading=true;
-      err=null;
-    });
-    bool success= await _authController.signUp("rishitrawat41203@gmail.com", "password");
+  // Future<void> _signUp()async{
+  //   setState(() {
+  //     isLoading=true;
+  //     err=null;
+  //   });
+  //   bool success= await _authController.signUp("rishitrawat41203@gmail.com", "password");
 
-    setState(() {
-      isLoading=false;
-      err=_authController.errorMessage;
-    });
-    if (success){
-         Navigator.push(context, MaterialPageRoute(builder: (context) => QuizScreen(
-              questionModel: QuestionModel(question: "What is the capital of india", option1: "New Delhi", option2: "Surat", option3: "Kolkata", option4: "Bangalore", correctOpt: "New Delhi", questionImageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ5Ys2IZn1CPtSfWK9ObAgWYIKCCMiYu4h0i3Jt8N-qA&s=10", queMoney: 20000),
-            )));
-    }
-  }
+  //   setState(() {
+  //     isLoading=false;
+  //     err=_authController.errorMessage;
+  //   });
+  //   if (success){
+  //        Navigator.push(context, MaterialPageRoute(builder: (context) => QuizScreen(
+  //             questionModel: QuestionModel(question: "What is the capital of india", option1: "New Delhi", option2: "Surat", option3: "Kolkata", option4: "Bangalore", correctOpt: "New Delhi", questionImageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ5Ys2IZn1CPtSfWK9ObAgWYIKCCMiYu4h0i3Jt8N-qA&s=10", queMoney: 20000),
+  //           )));
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -48,20 +48,19 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
           height: 65,
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: isLoading?null:_signUp,
-            // {
-            //   Navigator.push(context, MaterialPageRoute(builder: (context) => QuizScreen(
-            //   questionModel: QuestionModel(question: "What is the capital of india", option1: "New Delhi", option2: "Surat", option3: "Kolkata", option4: "Bangalore", correctOpt: "New Delhi", questionImageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ5Ys2IZn1CPtSfWK9ObAgWYIKCCMiYu4h0i3Jt8N-qA&s=10", queMoney: 20000),
-            // )));
-            // }
+            onPressed: (){
+              Navigator.push(context, MaterialPageRoute(builder: (context) => QuizScreen(
+              questionModel: QuestionModel(question: "What is the capital of india", option1: "New Delhi", option2: "Surat", option3: "Kolkata", option4: "Bangalore", correctOpt: "New Delhi", questionImageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ5Ys2IZn1CPtSfWK9ObAgWYIKCCMiYu4h0i3Jt8N-qA&s=10", queMoney: 20000),
+            )));
+            },
             
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.lightBlueAccent,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
             ),
 
-            child: isLoading?CircularProgressIndicator(): Text(
-              "SIGNUP",
+            child:  Text(
+              "START",
               style: TextStyle(fontSize: 20, color: Colors.white),
             ),
           ),
