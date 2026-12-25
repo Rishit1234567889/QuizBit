@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+// import 'package:quizbit/features/auth/screens/email_confirmation.dart';
 import 'package:quizbit/features/auth/screens/signup.dart';
 // import 'package:quizbit/features/home/home_screen.dart';
 

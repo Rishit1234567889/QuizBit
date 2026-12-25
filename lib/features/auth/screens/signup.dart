@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:quizbit/features/auth/auth_controller.dart';
+import 'package:quizbit/features/auth/screens/email_confirmation.dart';
 import 'package:quizbit/widgets/customTextField.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -14,6 +16,27 @@ class _SignupScreenState extends State<SignupScreen> {
   final emailController = TextEditingController();
   final setPasswordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
+
+   final AuthController _authController=AuthController();
+  bool isLoading =false;
+  String? err;
+
+  Future<void> _signUp()async{
+    setState(() {
+      isLoading=true;
+      err=null;
+    });
+    bool success= await _authController.signUp(emailController.text, confirmPasswordController.text);
+
+    setState(() {
+      isLoading=false;
+      err=_authController.errorMessage;
+    });
+    if (success){
+         Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> EmailConfirmationScreen()));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
