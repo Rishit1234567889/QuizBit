@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:quizbit/features/auth/auth_controller.dart';
 import 'package:quizbit/features/auth/screens/signup.dart';
+import 'package:quizbit/features/core/utils/snackbar_helper.dart';
 import 'package:quizbit/features/home/home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -16,30 +17,45 @@ class _LoginScreenState extends State<LoginScreen> {
   final emailController = TextEditingController();
   final setPasswordController = TextEditingController();
 
-  final AuthController _authController=AuthController();
-  bool isLoading =false;
+  final AuthController _authController = AuthController();
+  bool isLoading = false;
   String? err;
 
-  Future<void> _login()async{
+  Future<void> _login() async {
+    SnackbarHelper.showInfo(context, "Login is in process...");
     setState(() {
-      isLoading=true;
-      err=null;
+      isLoading = true;
+      err = null;
     });
-    bool success= await _authController.login(emailController.text, setPasswordController.text);
+    bool success = await _authController.login(
+      emailController.text,
+      setPasswordController.text,
+    );
     if (!mounted) return;
 
     setState(() {
-      isLoading=false;
-      err=success ? null : _authController.errorMessage;
+      isLoading = false;
+      err = success ? null : _authController.errorMessage;
     });
-    if (success){
-         Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> HomeScreen()));
+    if (success) {
+      SnackbarHelper.showSuccess(context, "Login successful");
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => HomeScreen()),
+      );
     } else {
       debugPrint("LOGIN FAILED: $err");
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(err ?? "Login failed")),
-      );
+      SnackbarHelper.showError(context, "Login Failed with err: ${err}");
     }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_){
+      SnackbarHelper.showInfo(context, "LOGIN IS REQUIRED TO CONTINUE");
+    });
   }
 
   @override
@@ -148,15 +164,15 @@ class _LoginScreenState extends State<LoginScreen> {
                     width: double.infinity,
                     height: 50,
                     child: ElevatedButton(
-                      onPressed: () async {
-                      if(_formKey.currentState!.validate()){
-                      print("VALIDATION PASSED");
-                     await _login();
-                    }else{
-                      print("VALIDATION FAILED");
-                    }
-                    },
-                      child: Text("Login"),
+                      onPressed: isLoading ? null: () async {
+                        if (_formKey.currentState!.validate()) {
+                          print("VALIDATION PASSED");
+                          await _login();
+                        } else {
+                          print("VALIDATION FAILED");
+                        }
+                      },
+                      child: isLoading? CircularProgressIndicator(): Text("Login"),
                     ),
                   ),
                 ],

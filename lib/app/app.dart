@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 // import 'package:quizbit/features/auth/screens/email_confirmation.dart';
 import 'package:quizbit/features/auth/screens/signup.dart';
+import 'package:quizbit/features/home/home_screen.dart';
 // import 'package:quizbit/features/home/home_screen.dart';
 
 class MainApp extends StatelessWidget {
@@ -9,7 +10,7 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: SignupScreen()
+      home: HomeScreen()
     );
   }
 }

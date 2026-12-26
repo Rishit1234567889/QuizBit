@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:quizbit/features/auth/auth_controller.dart';
 import 'package:quizbit/features/auth/screens/email_confirmation.dart';
 import 'package:quizbit/features/auth/screens/login.dart';
+import 'package:quizbit/features/core/utils/snackbar_helper.dart';
 
 
 class SignupScreen extends StatefulWidget {
@@ -25,6 +26,7 @@ class _SignupScreenState extends State<SignupScreen> {
   String? err;
 
   Future<void> _signUp()async{
+    SnackbarHelper.showInfo(context,"Logout is in process .....");
     setState(() {
       isLoading=true;
       err=null;
@@ -36,7 +38,11 @@ class _SignupScreenState extends State<SignupScreen> {
       err=_authController.errorMessage;
     });
     if (success){
+      SnackbarHelper.showSuccess(context,"Please confirm your email and login again");
          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> EmailConfirmationScreen()));
+    }else {
+      debugPrint("SIGNUP FAILED: $err");
+      SnackbarHelper.showError(context, "Singup Failed with err: ${err}");
     }
   }
 
@@ -152,13 +158,14 @@ class _SignupScreenState extends State<SignupScreen> {
                   SizedBox(
                     width: double.infinity,
                     height: 50,
-                    child: ElevatedButton(onPressed: () async {
+                    child: ElevatedButton(onPressed: isLoading?null: () async {
                       if(_formKey.currentState!.validate()){
                      await _signUp();
                     }else{
+                     SnackbarHelper.showSuccess(context,"Please provide valid info");
                       print("VALIDATION FAILED");
                     }
-                    }, child: Text("Create Account"))),
+                    }, child: isLoading ? CircularProgressIndicator(): Text("Create Account"))),
                      SizedBox(height: 10,),
                   Text("By Continuing you are agree with ours Term & Conditions",textAlign: TextAlign.center,)
                 ],

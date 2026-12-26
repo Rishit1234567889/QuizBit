@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quizbit/features/core/service/%20authgate_service.dart';
 import 'package:quizbit/features/quiz/question_model.dart';
 import 'package:quizbit/models/quiz_model.dart';
 import 'package:quizbit/features/quiz/quiz_screen.dart';
@@ -8,14 +9,13 @@ import 'package:quizbit/widgets/rating_item.dart';
 
 class QuizDetailScreen extends StatefulWidget {
   QuizModel quizModel;
-  QuizDetailScreen({super.key,required this.quizModel});
+  QuizDetailScreen({super.key, required this.quizModel});
 
   @override
   State<QuizDetailScreen> createState() => _QuizDetailScreenState();
 }
 
 class _QuizDetailScreenState extends State<QuizDetailScreen> {
-
   // final AuthController _authController=AuthController();
   // bool isLoading =false;
   // String? err;
@@ -40,25 +40,41 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final quizModel=widget.quizModel;
+    final quizModel = widget.quizModel;
     return Scaffold(
       bottomNavigationBar: Container(
         child: SizedBox(
           height: 65,
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: (){
-              Navigator.push(context, MaterialPageRoute(builder: (context) => QuizScreen(
-              questionModel: QuestionModel(question: "What is the capital of india", option1: "New Delhi", option2: "Surat", option3: "Kolkata", option4: "Bangalore", correctOpt: "New Delhi", questionImageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ5Ys2IZn1CPtSfWK9ObAgWYIKCCMiYu4h0i3Jt8N-qA&s=10", queMoney: 20000),
-            )));
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => AuthgateService(
+                    nextScreen: QuizScreen(
+                      questionModel: QuestionModel(
+                        question: "What is the capital of india",
+                        option1: "New Delhi",
+                        option2: "Surat",
+                        option3: "Kolkata",
+                        option4: "Bangalore",
+                        correctOpt: "New Delhi",
+                        questionImageUrl:
+                            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ5Ys2IZn1CPtSfWK9ObAgWYIKCCMiYu4h0i3Jt8N-qA&s=10",
+                        queMoney: 20000,
+                      ),
+                    ),
+                  ),
+                ),
+              );
             },
-            
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.lightBlueAccent,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
             ),
 
-            child:  Text(
+            child: Text(
               "START",
               style: TextStyle(fontSize: 20, color: Colors.white),
             ),
@@ -78,8 +94,13 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
                   color: Colors.white.withOpacity(0.9),
                 ),
                 child: Text(
-                  quizModel.level ==3?
-                  "hard":quizModel.level==2? "Medium":quizModel.level==1?"Easy":"Easy",
+                  quizModel.level == 3
+                      ? "hard"
+                      : quizModel.level == 2
+                      ? "Medium"
+                      : quizModel.level == 1
+                      ? "Easy"
+                      : "Easy",
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                 ),
               ),
@@ -126,9 +147,7 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
                     decoration: BoxDecoration(
                       image: DecorationImage(
                         fit: BoxFit.cover,
-                        image: NetworkImage(
-                         quizModel.coverImageUrl,
-                        ),
+                        image: NetworkImage(quizModel.coverImageUrl),
                       ),
                     ),
                   ),
@@ -189,18 +208,14 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
                     ),
                   ),
                   SizedBox(height: 15),
-                  Text(
-                    quizModel.description,
-                    style: TextStyle(fontSize: 18),
-                  ),
+                  Text(quizModel.description, style: TextStyle(fontSize: 18)),
 
                   SizedBox(height: 15),
 
                   Wrap(
-                    children: quizModel.categories.map((i){
+                    children: quizModel.categories.map((i) {
                       return CustomChip(chipName: i);
                     }).toList(),
-                    
                   ),
 
                   SizedBox(height: 10),
@@ -233,17 +248,26 @@ class _QuizDetailScreenState extends State<QuizDetailScreen> {
                             scrollDirection: Axis.horizontal,
                             itemBuilder: (context, index) {
                               return QuizItem(
-                                 quizModel: QuizModel(
-                            title: "Maharo Rajathan",
-                            coverImageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5tOBvClqGU5NihEbq7NhNLekh4Fyj47Pxxnk7pECbOcj1sDzSWnLtNPMX&s=10",
-                          verticalThmbUrl:
-                              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS49qu5W9vTgkVRdnk8v2lIotLmaH3FBwxjm6UuSQrWrJt68iwlSnkkfrAP&s=10",
-                         entryFee: 6999,
-                          level: 2,
-                          playCount: 1234,
-                          prizeMoney: 12000,
-                           description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incidid sad fsad asd fasd fasd fasd fasd fasf asdf as a cing elit. Sed do eiusmod tempor incidid sad fsad asd fasd fasd fasd fasd fasf asdf as asunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-                            categories: ["Geography","Rajasthan","Culture","Places","Langugage"])
+                                quizModel: QuizModel(
+                                  title: "Maharo Rajathan",
+                                  coverImageUrl:
+                                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5tOBvClqGU5NihEbq7NhNLekh4Fyj47Pxxnk7pECbOcj1sDzSWnLtNPMX&s=10",
+                                  verticalThmbUrl:
+                                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS49qu5W9vTgkVRdnk8v2lIotLmaH3FBwxjm6UuSQrWrJt68iwlSnkkfrAP&s=10",
+                                  entryFee: 6999,
+                                  level: 2,
+                                  playCount: 1234,
+                                  prizeMoney: 12000,
+                                  description:
+                                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incidid sad fsad asd fasd fasd fasd fasd fasf asdf as a cing elit. Sed do eiusmod tempor incidid sad fsad asd fasd fasd fasd fasd fasf asdf as asunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+                                  categories: [
+                                    "Geography",
+                                    "Rajasthan",
+                                    "Culture",
+                                    "Places",
+                                    "Langugage",
+                                  ],
+                                ),
                               );
                             },
                           ),

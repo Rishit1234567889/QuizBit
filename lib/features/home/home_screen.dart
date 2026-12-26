@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:quizbit/features/auth/auth_controller.dart';
+import 'package:quizbit/features/auth/screens/login.dart';
 import 'package:quizbit/features/quizDetail/quizdetail_screen.dart';
 import 'package:quizbit/models/quiz_model.dart';
 import 'package:quizbit/widgets/custom_slideshow.dart';
@@ -12,12 +14,39 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final AuthController _authController=AuthController();
+  bool isLoading =false;
+  String? err;
+
+  Future<void> _logout()async{
+    setState(() {
+      isLoading=true;
+      err=null;
+    });
+    bool success= await _authController.logout();
+    if (!mounted) return;
+
+    setState(() {
+      isLoading=false;
+      err=success ? null : _authController.errorMessage;
+    });
+    if (success){
+         Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> LoginScreen()));
+    } else {
+      debugPrint("LOGIN FAILED: $err");
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(err ?? "Login failed")),
+      );
+    }
+  }
   QuizModel latestAuizModel = QuizModel(title: "India's Heaven Kashmir", coverImageUrl: "https://s7ap1.scene7.com/is/image/incredibleindia/2-gulmarg-kashmir-j_k-city-hero?qlt=82&ts=1742154685264", verticalThmbUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdO8_2XeGPDCEmmFyWNI7SR96djkAw71phy9aghKAeVy0Fn8VtJbhTIhVx&s=10", entryFee: 2500, level: 3, playCount: 208, prizeMoney: 34809, description: "sdfas jfas  saj as fjasl jas jas jas jas l jas jals jafj ", categories: ["categories1","categories2","categories3","categories4",]);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      drawer: Drawer(),
+      drawer: Drawer(
+        child: ElevatedButton(onPressed: _logout, child: Text("LOGOUT")),
+      ),
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text(
