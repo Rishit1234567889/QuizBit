@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:quizbit/features/core/session/profileSession.dart';
+import 'package:quizbit/features/leaderboard/leaderboard_controller.dart';
+import 'package:quizbit/models/profile_model.dart';
 import 'package:quizbit/widgets/leader_row.dart';
 
 class LeaderboardScreen extends StatefulWidget {
@@ -9,6 +12,41 @@ class LeaderboardScreen extends StatefulWidget {
 }
 
 class _LeaderboardScreenState extends State<LeaderboardScreen> {
+
+  final controller = LeaderboardController();
+
+  ScrollController scrollController =ScrollController();
+
+  Future<void> loadMore() async {
+    await controller.loadMore();
+    if (!mounted) return;
+    setState(() {});
+  }
+
+  // Future<void> loadMoreLocal() async {
+  //   if (lat == null || lng == null) return;
+  //   await controller.loadLocal(lat: lat!, lng: lng!);
+  //   if (!mounted) return;
+  //   setState(() {});
+  // }
+
+  @override
+    void initState(){
+      super.initState();
+      initData();
+      scrollController.addListener((){
+        if(scrollController.position.pixels >= scrollController.position.maxScrollExtent - 200){
+          loadMore();
+        }
+      });
+    }
+    initData() async{
+      await controller.init();
+      setState(() {
+        print("LOADING");
+        print(controller.top3);
+      });
+    }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -72,6 +110,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
               child: Stack(
                 alignment: Alignment.center,
                 children: [
+                  if (controller.top3.length > 1)
                   Positioned(
                     left: 0,
                     bottom: 0,
@@ -83,7 +122,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                             CircleAvatar(
                               radius: 40,
                               backgroundColor: Colors.grey,
-                              child: Icon(Icons.person, size: 40),
+                              backgroundImage: NetworkImage(controller.top3[1].profile_pic_url),
                             ),
                             Positioned(
                               right: 0,
@@ -102,15 +141,15 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                         ),
                         SizedBox(height: 8),
                         Text(
-                          "Rishit Rawat",
+                          controller.top3[1].name,
                           style: TextStyle(fontWeight: FontWeight.w500),
                         ),
                         Text(
-                          "Rs 1,23,454",
+                          "Rs ${controller.top3[1].money}",
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                         Text(
-                          "Shit master",
+                          controller.top3[1].game_title,
                           style: TextStyle(
                             fontStyle: FontStyle.italic,
                             color: Colors.grey,
@@ -120,6 +159,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                     ),
                   ),
 
+                  if (controller.top3.isNotEmpty)
                   Positioned(
                     top: 0,
 
@@ -131,14 +171,14 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                             CircleAvatar(
                               radius: 40,
                               backgroundColor: Colors.grey,
-                              child: Icon(Icons.person, size: 40),
+                              backgroundImage: NetworkImage(controller.top3[0].profile_pic_url),
                             ),
                             Positioned(
                               right: 0,
                               top: 0,
                               child: Container(
                                 padding: EdgeInsets.all(6),
-                                child: Text("#2"),
+                                child: Text("#1"),
                                 decoration: BoxDecoration(
                                   border: Border.all(color: Colors.black),
                                   shape: BoxShape.circle,
@@ -150,15 +190,15 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                         ),
                         SizedBox(height: 8),
                         Text(
-                          "Rishit Rawat",
+                          controller.top3[0].name,
                           style: TextStyle(fontWeight: FontWeight.w500),
                         ),
                         Text(
-                          "Rs 1,23,454",
+                          "Rs ${controller.top3[0].money}",
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                         Text(
-                          "Shit master",
+                          controller.top3[0].game_title,
                           style: TextStyle(
                             fontStyle: FontStyle.italic,
                             color: Colors.grey,
@@ -168,6 +208,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                     ),
                   ),
 
+                  if (controller.top3.length > 2)
                   Positioned(
                     right: 0,
                     bottom: 0,
@@ -178,14 +219,14 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                             CircleAvatar(
                               radius: 40,
                               backgroundColor: Colors.grey,
-                              child: Icon(Icons.person, size: 40),
+                              backgroundImage: NetworkImage(controller.top3[2].profile_pic_url),
                             ),
                             Positioned(
                               right: 0,
                               top: 0,
                               child: Container(
                                 padding: EdgeInsets.all(6),
-                                child: Text("#2"),
+                                child: Text("#3"),
                                 decoration: BoxDecoration(
                                   border: Border.all(color: Colors.black),
                                   shape: BoxShape.circle,
@@ -197,15 +238,15 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                         ),
                         SizedBox(height: 8),
                         Text(
-                          "Rishit Rawat",
+                         controller.top3[2].name,
                           style: TextStyle(fontWeight: FontWeight.w500),
                         ),
                         Text(
-                          "Rs 1,23,454",
+                          "Rs ${controller.top3[2].money}",
                           style: TextStyle(fontWeight: FontWeight.bold),
                         ),
                         Text(
-                          "Shit master",
+                         controller.top3[2].game_title,
                           style: TextStyle(
                             fontStyle: FontStyle.italic,
                             color: Colors.grey,
@@ -221,106 +262,127 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
 
           SizedBox(height: 30),
           Expanded(
-            child: ListView(
-              children: [
-                leaderRow(
+            child: ListView.builder(
+              controller: scrollController,
+              itemCount: controller.users.length + (controller.hasMore ? 1 : 0),
+              itemBuilder: (context, index){
+                 // The extra last row is the loading spinner, not a user.
+                 if (index == controller.users.length) {
+                   return const Padding(
+                     padding: EdgeInsets.all(16),
+                     child: Center(child: CircularProgressIndicator()),
+                   );
+                 }
+                 final user=controller.users[index];
+                 return leaderRow(
                   imageUrl:
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
-                  rank: "345",
-                  name: "Rishit Raawt",
-                  amount: "RS 34,457",
-                  title: "Noob king",
-                  isHighlighted: true
-                ),
-                leaderRow(
-                  imageUrl:
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
-                  rank: "4",
-                  name: "Lovers rock",
-                  amount: "RS 34,457",
-                  title: "Smoker noob",
-                ),
-                leaderRow(
-                  imageUrl:
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
-                  rank: "4",
-                  name: "Lovers rock",
-                  amount: "RS 34,457",
-                  title: "Smoker noob",
-                ),
-                leaderRow(
-                  imageUrl:
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
-                  rank: "4",
-                  name: "Lovers rock",
-                  amount: "RS 34,457",
-                  title: "Smoker noob",
-                ),
-                leaderRow(
-                  imageUrl:
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
-                  rank: "4",
-                  name: "Lovers rock",
-                  amount: "RS 34,457",
-                  title: "Smoker noob",
-                ),
-                leaderRow(
-                  imageUrl:
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
-                  rank: "4",
-                  name: "Lovers rock",
-                  amount: "RS 34,457",
-                  title: "Smoker noob",
-                ),
-                leaderRow(
-                  imageUrl:
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
-                  rank: "4",
-                  name: "Lovers rock",
-                  amount: "RS 34,457",
-                  title: "Smoker noob",
-                ),
-                leaderRow(
-                  imageUrl:
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
-                  rank: "4",
-                  name: "Lovers rock",
-                  amount: "RS 34,457",
-                  title: "Smoker noob",
-                ),
-                leaderRow(
-                  imageUrl:
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
-                  rank: "4",
-                  name: "Lovers rock",
-                  amount: "RS 34,457",
-                  title: "Smoker noob",
-                ),
-                leaderRow(
-                  imageUrl:
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
-                  rank: "4",
-                  name: "Lovers rock",
-                  amount: "RS 34,457",
-                  title: "Smoker noob",
-                ),
-                leaderRow(
-                  imageUrl:
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
-                  rank: "4",
-                  name: "Lovers rock",
-                  amount: "RS 34,457",
-                  title: "Smoker noob",
-                ),
-                leaderRow(
-                  imageUrl:
-                      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
-                  rank: "4",
-                  name: "Lovers rock",
-                  amount: "RS 34,457",
-                  title: "Smoker noob",
-                ),
-              ],
+                      user.profile_pic_url,
+                  rank: (index+4).toString(),
+                  name: user.name,
+                  amount: "Rs ${user.money}",
+                  title: user.game_title,
+                  isHighlighted: user.user_id== ProfileSession.profile?.user_id
+                );
+              },
+              // children: [
+              //   leaderRow(
+              //     imageUrl:
+              //         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
+              //     rank: "345",
+              //     name: "Rishit Raawt",
+              //     amount: "RS 34,457",
+              //     title: "Noob king",
+              //     isHighlighted: true
+              //   ),
+              //   leaderRow(
+              //     imageUrl:
+              //         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
+              //     rank: "4",
+              //     name: "Lovers rock",
+              //     amount: "RS 34,457",
+              //     title: "Smoker noob",
+              //   ),
+              //   leaderRow(
+              //     imageUrl:
+              //         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
+              //     rank: "4",
+              //     name: "Lovers rock",
+              //     amount: "RS 34,457",
+              //     title: "Smoker noob",
+              //   ),
+              //   leaderRow(
+              //     imageUrl:
+              //         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
+              //     rank: "4",
+              //     name: "Lovers rock",
+              //     amount: "RS 34,457",
+              //     title: "Smoker noob",
+              //   ),
+              //   leaderRow(
+              //     imageUrl:
+              //         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
+              //     rank: "4",
+              //     name: "Lovers rock",
+              //     amount: "RS 34,457",
+              //     title: "Smoker noob",
+              //   ),
+              //   leaderRow(
+              //     imageUrl:
+              //         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
+              //     rank: "4",
+              //     name: "Lovers rock",
+              //     amount: "RS 34,457",
+              //     title: "Smoker noob",
+              //   ),
+              //   leaderRow(
+              //     imageUrl:
+              //         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
+              //     rank: "4",
+              //     name: "Lovers rock",
+              //     amount: "RS 34,457",
+              //     title: "Smoker noob",
+              //   ),
+              //   leaderRow(
+              //     imageUrl:
+              //         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
+              //     rank: "4",
+              //     name: "Lovers rock",
+              //     amount: "RS 34,457",
+              //     title: "Smoker noob",
+              //   ),
+              //   leaderRow(
+              //     imageUrl:
+              //         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
+              //     rank: "4",
+              //     name: "Lovers rock",
+              //     amount: "RS 34,457",
+              //     title: "Smoker noob",
+              //   ),
+              //   leaderRow(
+              //     imageUrl:
+              //         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
+              //     rank: "4",
+              //     name: "Lovers rock",
+              //     amount: "RS 34,457",
+              //     title: "Smoker noob",
+              //   ),
+              //   leaderRow(
+              //     imageUrl:
+              //         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
+              //     rank: "4",
+              //     name: "Lovers rock",
+              //     amount: "RS 34,457",
+              //     title: "Smoker noob",
+              //   ),
+              //   leaderRow(
+              //     imageUrl:
+              //         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaEaEtr0SP0t3EniKRBfE9p0wrdOA86xrdo9Cp4xcshQ&s=10",
+              //     rank: "4",
+              //     name: "Lovers rock",
+              //     amount: "RS 34,457",
+              //     title: "Smoker noob",
+              //   ),
+              // ],
             ),
           ),
         ],
