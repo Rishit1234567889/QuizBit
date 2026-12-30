@@ -31,7 +31,7 @@ class _LoginScreenState extends State<LoginScreen> {
       emailController.text,
       setPasswordController.text,
     );
-    if (!mounted) return;
+    await _authController.handleUserProfile();
 
     setState(() {
       isLoading = false;

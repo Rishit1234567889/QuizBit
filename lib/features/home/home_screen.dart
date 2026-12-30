@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:quizbit/features/auth/auth_controller.dart';
 import 'package:quizbit/features/auth/screens/login.dart';
+import 'package:quizbit/features/core/session/profileSession.dart';
 import 'package:quizbit/features/quizDetail/quizdetail_screen.dart';
 import 'package:quizbit/models/quiz_model.dart';
 import 'package:quizbit/widgets/custom_slideshow.dart';
@@ -73,7 +74,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "This Week SuperStar ⭐",
+                    // "This Week SuperStar ⭐",
+                    ProfileSession.isLoggedIn? "Hello ${ProfileSession.profile!.name}":"Hi There!",
                     style: TextStyle(fontSize: 23, fontWeight: FontWeight.w700),
                   ),
                   SizedBox(height: 10),
